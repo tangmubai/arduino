@@ -11,26 +11,25 @@ void setup() {
 
 void loop() {
     int curState = digitalRead(pushButton);
-    if (curState != preState)
-        if (curState == LOW) {
-            cnt++;
-            Serial.print("Button pressed ");
-            Serial.print(cnt);
-            Serial.println(" times.");
-            if (cnt % 3 == 1) {
-                digitalWrite(ledPin1, HIGH);
-                digitalWrite(ledPin2, LOW);
-                digitalWrite(ledPin3, LOW);
-            } else if (cnt % 3 == 2) {
-                digitalWrite(ledPin1, LOW);
-                digitalWrite(ledPin2, HIGH);
-                digitalWrite(ledPin3, LOW);
-            } else {
-                digitalWrite(ledPin1, LOW);
-                digitalWrite(ledPin2, LOW);
-                digitalWrite(ledPin3, HIGH);
-            }
+    if (curState != preState && curState == LOW) {
+        cnt++;
+        Serial.print("Button pressed ");
+        Serial.print(cnt);
+        Serial.println(" times.");
+        if (cnt % 3 == 1) {
+            digitalWrite(ledPin1, HIGH);
+            digitalWrite(ledPin2, LOW);
+            digitalWrite(ledPin3, LOW);
+        } else if (cnt % 3 == 2) {
+            digitalWrite(ledPin1, LOW);
+            digitalWrite(ledPin2, HIGH);
+            digitalWrite(ledPin3, LOW);
+        } else {
+            digitalWrite(ledPin1, LOW);
+            digitalWrite(ledPin2, LOW);
+            digitalWrite(ledPin3, HIGH);
         }
+    }
     preState = curState;
     delay(50);
 }
