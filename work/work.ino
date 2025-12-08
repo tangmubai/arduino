@@ -12,7 +12,7 @@ void setup() {
     Serial.begin(9600);
 }
 
-void loop() {
+void ReadButton() {
     curState = digitalRead(buttonPin);
     if (curState != preState) {
         delay(50);
@@ -22,24 +22,33 @@ void loop() {
         }
     }
     preState = curState;
-    // init();
-    // if (flag) reset();
-    // else move();
-    if (flag) {
-        int val = analogRead(A0);
-        int angle = map(val, 0, 1023, 0, 180);
-        Serial.print("Analog Value: ");
-        Serial.print(val);
-        Serial.print(" => PWM Value: ");
-        Serial.println(angle);
-        Serial.print("Servo Moving to ");
-        Serial.println(angle);
-        myServo.write(angle);
-        delay(20);
+}
 
-    } else {
-        Serial.println("Servo Reset");
-        myServo.write(0);
+void reset() {
+    Serial.println("Servo Moving to 0");
+    myServo.write(0);
+}
 
-    }
+int read() {
+    int val = analogRead(A0);
+    int pwmValue = map(val, 0, 1023, 0, 180);
+    Serial.print("Analog Value: ");
+    Serial.print(val);
+    Serial.print(" => PWM Value: ");
+    Serial.println(pwmValue);
+    return pwmValue;
+}
+
+void move() {
+    int angle = read();
+    Serial.print("Servo Moving to ");
+    Serial.println(angle);
+    myServo.write(angle);
+    delay(20);
+}
+
+void loop() {
+    ReadButton();
+    if (flag) reset();
+    else move();
 }
