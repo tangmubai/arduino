@@ -25,7 +25,7 @@ void ReadButton() {
 }
 
 void reset() {
-    Serial.println("Servo Moving to 0");
+    Serial.println("Servo Reset");
     myServo.write(0);
 }
 
@@ -49,6 +49,6 @@ void move() {
 
 void loop() {
     ReadButton();
-    if (flag) reset();
-    else move();
+    if (flag) move();
+    else reset();
 }
