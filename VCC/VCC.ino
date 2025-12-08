@@ -1,14 +1,20 @@
+const int ledPin = 7;
+
 void setup() {
-    pinMode(7, INPUT);
+    pinMode(ledPin, OUTPUT);
     Serial.begin(9600);
 }
 
 void loop() {
     int sensorValue = analogRead(A0);
-    int digpos = digitalRead(7);
     Serial.print("Analog Value: ");
     Serial.print(sensorValue);
-    Serial.print(" | Digital Pin 7: ");
-    Serial.println(digpos);
+    if (sensorValue > 700) {
+        digitalWrite(ledPin, HIGH);
+        Serial.println(" - LED ON");
+    } else {
+        digitalWrite(ledPin, LOW);
+        Serial.println(" - LED OFF");
+    }
     delay(100);
 }
